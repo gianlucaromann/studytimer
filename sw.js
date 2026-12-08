@@ -1,11 +1,10 @@
 /* Studytimer: macht die App offline nutzbar. Bei jeder Änderung an der App VERSION erhöhen. */
-const VERSION = 'studytimer-v2';
+const VERSION = 'studytimer-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/favicon.svg', './icons/favicon-32.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './wecker/', './wecker/manifest.webmanifest', './wecker/icons/icon.svg', './wecker/icons/favicon-32.png',
-  './wecker/icons/icon-192.png', './wecker/icons/icon-512.png', './wecker/icons/apple-touch-icon.png'];
-/* Jede Seite hat ihren eigenen Offline-Eintrag: Studytimer (index.html) und Filmwecker (wecker/) */
-const pageKey = (url) => /\/wecker(\/|\/index\.html)?$/.test(url.pathname) ? './wecker/' : './index.html';
+  './uhr/'];
+/* Jede Seite hat ihren eigenen Offline-Eintrag: Studytimer (index.html) und Uhr (uhr/) */
+const pageKey = (url) => /\/uhr(\/|\/index\.html)?$/.test(url.pathname) ? './uhr/' : './index.html';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

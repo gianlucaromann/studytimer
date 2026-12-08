@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#2F6B5E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Uhr">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Uhr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300&family=Inter:wght@400&display=swap">
+<style>
+/* Vollbild-Uhr: olivgrüne Fläche (Studytimer-Akzent) und die aktuelle Uhrzeit, sonst nichts */
+:root{--olive:#2F6B5E;--ink:#F3F5F1}
+html,body{height:100%;margin:0}
+body{background:var(--olive);color:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:none;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-font-smoothing:antialiased}
+#t{font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:min(30vw,62vh);line-height:1;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;white-space:nowrap}
+#hint{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;
+  font:14px "Inter",system-ui,sans-serif;color:rgba(243,245,241,.75);transition:opacity 1s}
+#hint.off{opacity:0}
+</style>
+</head>
+<body>
+<time id="t"></time>
+<div id="hint">Tippen für Vollbild</div>
+<script>
+(() => {
+  const t = document.getElementById('t'), hint = document.getElementById('hint');
+  const pad = (n) => String(n).padStart(2, '0');
+  /* Jede Minute genau zum Wechsel aktualisieren */
+  function draw() { const d = new Date(), s = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    if (t.textContent !== s) { t.textContent = s; t.dateTime = s; document.title = s; }
+    setTimeout(draw, 1000 - d.getMilliseconds() + 5); }
+  draw();
+  setTimeout(() => hint.classList.add('off'), 3000);
+  /* Bildschirm wach halten */
+  let lock = null;
+  const awake = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch {} };
+  awake(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') awake(); });
+  /* Tippen/Klicken oder F schaltet Vollbild */
+  const fs = () => { awake(); hint.classList.add('off');
+    try { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}); else document.exitFullscreen?.().catch(() => {}); } catch {} };
+  document.addEventListener('click', fs);
+  document.addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') fs(); });
+  if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
+})();
+</script>
+</body>
+</html>
