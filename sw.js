@@ -1,5 +1,5 @@
 /* Studytimer: macht die App offline nutzbar. Bei jeder Änderung an der App VERSION erhöhen. */
-const VERSION = 'studytimer-v3';
+const VERSION = 'studytimer-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/favicon.svg', './icons/favicon-32.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './uhr/'];

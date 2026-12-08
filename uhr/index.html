@@ -6,6 +6,7 @@
 <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#2F6B5E">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,22 +26,30 @@ body{background:var(--olive);color:var(--ink);display:flex;align-items:center;ju
   font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;white-space:nowrap}
 #hint{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;
   font:14px "Inter",system-ui,sans-serif;color:rgba(243,245,241,.75);transition:opacity 1s}
-#hint.off{opacity:0}
+#hint.off,#back.off{opacity:0;pointer-events:none}
+#back{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));display:inline-flex;align-items:center;gap:8px;
+  height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(243,245,241,.35);color:var(--ink);text-decoration:none;
+  font:14px "Inter",system-ui,sans-serif;transition:opacity .4s;cursor:pointer}
 </style>
 </head>
 <body>
 <time id="t"></time>
+<a id="back" href="../">← Studytimer</a>
 <div id="hint">Tippen für Vollbild</div>
 <script>
 (() => {
-  const t = document.getElementById('t'), hint = document.getElementById('hint');
+  const t = document.getElementById('t'), hint = document.getElementById('hint'), back = document.getElementById('back');
   const pad = (n) => String(n).padStart(2, '0');
   /* Jede Minute genau zum Wechsel aktualisieren */
   function draw() { const d = new Date(), s = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
     if (t.textContent !== s) { t.textContent = s; t.dateTime = s; document.title = s; }
     setTimeout(draw, 1000 - d.getMilliseconds() + 5); }
   draw();
-  setTimeout(() => hint.classList.add('off'), 3000);
+  /* Zurück-Knopf: beim Öffnen und nach jedem Tippen kurz sichtbar */
+  let bt = 0; const showBack = () => { back.classList.remove('off'); document.body.style.cursor = 'auto'; clearTimeout(bt);
+    bt = setTimeout(() => { back.classList.add('off'); document.body.style.cursor = ''; }, 3500); };
+  showBack(); setTimeout(() => hint.classList.add('off'), 3000);
+  document.addEventListener('mousemove', showBack);
   /* Bildschirm wach halten */
   let lock = null;
   const awake = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch {} };
@@ -48,8 +57,8 @@ body{background:var(--olive);color:var(--ink);display:flex;align-items:center;ju
   /* Tippen/Klicken oder F schaltet Vollbild */
   const fs = () => { awake(); hint.classList.add('off');
     try { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}); else document.exitFullscreen?.().catch(() => {}); } catch {} };
-  document.addEventListener('click', fs);
-  document.addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') fs(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('#back')) return; fs(); showBack(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') fs(); else if (e.key === 'Escape' && !document.fullscreenElement) location.href = '../'; });
   if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
 })();
 </script>

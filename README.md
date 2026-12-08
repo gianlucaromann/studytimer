@@ -10,7 +10,7 @@ Als App: In Chrome und Edge (Computer und Android) erscheint oben der Knopf «Ap
 
 ## Uhr (`uhr/`)
 
-Vollbild-Uhr: olivgrüne Fläche mit der aktuellen Uhrzeit, sonst nichts. Öffnen: `uhr/` (z. B. `studytimer.ch/uhr/`). Tippen oder `F` schaltet Vollbild, der Bildschirm bleibt wach.
+Vollbild-Uhr: olivgrüne Fläche mit der aktuellen Uhrzeit, sonst nichts. Öffnen: `uhr/` (z. B. `studytimer.ch/uhr/`). Tippen oder `F` schaltet Vollbild, der Bildschirm bleibt wach. In der App: Knopf «Uhr» oben im Studytimer, zurück über «← Studytimer» (erscheint beim Tippen) oder `Esc`. Auf Android/Computer auch per langem Drücken aufs App-Symbol › «Uhr».
 
 ## Daten
 
