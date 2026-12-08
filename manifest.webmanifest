@@ -18,7 +18,7 @@
     {
       "name": "Uhr",
       "short_name": "Uhr",
-      "description": "Vollbild-Uhr in Olivgrün",
+      "description": "Vollbild-Uhr",
       "url": "./uhr/",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
