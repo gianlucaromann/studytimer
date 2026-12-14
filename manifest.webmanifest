@@ -12,8 +12,8 @@
     "standalone"
   ],
   "orientation": "any",
-  "background_color": "#10191C",
-  "theme_color": "#10191C",
+  "background_color": "#072029",
+  "theme_color": "#072029",
   "shortcuts": [
     {
       "name": "Uhr",
